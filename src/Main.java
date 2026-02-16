@@ -1,9 +1,34 @@
+import java.sql.Connection;
+import java.sql.Statement;
 import java.util.Scanner;
 
 public class Main {
 
+    public static void initializeDatabase() {
+
+        String sql = """
+        CREATE TABLE IF NOT EXISTS characters (
+            id SERIAL PRIMARY KEY,
+            name VARCHAR(100) NOT NULL,
+            age INT,
+            species VARCHAR(100),
+            description TEXT
+        );
+        """;
+
+        try (Connection conn = DatabaseConnection.connect();
+
+            Statement stmt = conn.createStatement()) {
+            stmt.execute(sql);
+
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+
     public static void main(String[] args) {
 
+        initializeDatabase();
         Scanner scanner = new Scanner(System.in);
 
         // Character menu
